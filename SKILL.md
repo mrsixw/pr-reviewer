@@ -1,6 +1,6 @@
 ---
 name: pr-reviewer
-description: Review a change request (GitHub PR, GitLab MR, or any forge's equivalent) or the local working-copy diff against Steve's code-review checklist (naming, magic numbers, lint, CI, description, tests, style, comments, spelling, security, error handling, atomic file writes, size, dead code, DRY). Use when asked to review a PR/MR/change request, review branch changes, or give a pre-merge opinion. Given a change-request number or URL, review it via the forge's tooling; otherwise review the local diff. Works with git, hg, svn, and other VCSs.
+description: Review a change request (GitHub PR, GitLab MR, or any forge's equivalent) or the local working-copy diff against Steve's code-review checklist (naming, magic numbers, lint, CI, description, tests, style, comments, docstrings, spelling, security, error handling, atomic file writes, size, dead code, DRY). Use when asked to review a PR/MR/change request, review branch changes, or give a pre-merge opinion. Given a change-request number or URL, review it via the forge's tooling; otherwise review the local diff. Works with git, hg, svn, and other VCSs.
 ---
 
 # PR Reviewer — Steve style
@@ -189,6 +189,23 @@ reads fine, let it go.
   carry a comment explaining the **why**, not the what.
 - Flag comments that merely repeat the code (`# increment counter`), and
   comments the diff has made stale or wrong (worse than no comment).
+
+### Docstrings (Should fix)
+
+Always check: every function, method and class the diff adds or changes has a
+docstring, private helpers (`_name`) and nested functions included. Steve's
+rule, not a style preference.
+
+- Match the style the codebase already uses (Google, NumPy, reST, JSDoc,
+  rustdoc). Where it documents arguments, returns and raised errors, a new
+  function does the same once it has more than one line to say.
+- A docstring the diff has made wrong (renamed argument, changed return,
+  removed behaviour) is worse than none: Should fix.
+- If the repo has no automated check (a lint rule such as ruff's `D` rules, or
+  a test that walks the source), suggest adding one so the rule stops depending
+  on the reviewer.
+- **Not required:** test functions whose name already states the behaviour,
+  and generated code.
 
 ### Spelling & grammar (Should fix / Nit)
 
