@@ -121,6 +121,13 @@ for a family of codes), JS/TS `const`, and so on.
   shell `return 0`/`return 1` in a yes/no function, and test data where the
   literal is the example under test. Asserting against a contract (exit
   status, HTTP code) is not test data: use the code's named constant.
+- **Placement (Should fix):** flag a constant the diff defines partway down a
+  module, beside the function that uses it. Constants belong in the block
+  near the top, below the imports and `__all__`, or in the project's
+  constants module. The only exception is a value computed from a function or
+  class in the same file, which has to follow its definition. Existing
+  mid-file constants are not this diff's to fix, but say so if the diff copies
+  one.
 
 ### Lint & static analysis (Should fix; Blocker if CI enforces it)
 
