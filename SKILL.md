@@ -204,9 +204,10 @@ rule, not a style preference.
 - If the repo has no automated check (a lint rule such as ruff's `D` rules, or
   a test that walks the source), suggest adding one so the rule stops depending
   on the reviewer.
-- **Optional in tests:** any function in a test file (test cases, fixtures,
-  fakes, helpers) may have one but need not. Never flag a missing one there.
-  Generated code is exempt too.
+- **Optional for test cases:** a test method or function (`test_*`, or the
+  framework's equivalent) may have one but need not; never flag a missing one.
+  Everything else in a test file, such as fixtures, fakes and helpers, needs
+  one like any other function. Generated code is exempt.
 
 ### Spelling & grammar (Should fix / Nit)
 

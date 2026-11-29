@@ -21,7 +21,8 @@ which forge-only checks still apply before merging.
   become named constants; a Blocker when the same literal must agree across
   files, such as a script's exit and the CI check that reads it
 - **Docstrings** — every new or changed function, method and class, private
-  helpers included, in the codebase's own style; optional in tests
+  helpers included, in the codebase's own style; optional on test cases, required on
+  test helpers and fakes
 - **Lint / static analysis** — runs the repo's configured tools on the changed
   files *and* cross-checks CI lint jobs
 - **CI** — checks must be green (change-request mode)
