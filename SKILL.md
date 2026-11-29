@@ -204,8 +204,9 @@ rule, not a style preference.
 - If the repo has no automated check (a lint rule such as ruff's `D` rules, or
   a test that walks the source), suggest adding one so the rule stops depending
   on the reviewer.
-- **Not required:** test functions whose name already states the behaviour,
-  and generated code.
+- **Optional in tests:** any function in a test file (test cases, fixtures,
+  fakes, helpers) may have one but need not. Never flag a missing one there.
+  Generated code is exempt too.
 
 ### Spelling & grammar (Should fix / Nit)
 
