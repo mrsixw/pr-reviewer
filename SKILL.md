@@ -208,9 +208,21 @@ rule, not a style preference.
   function does the same once it has more than one line to say.
 - A docstring the diff has made wrong (renamed argument, changed return,
   removed behaviour) is worse than none: Should fix.
-- If the repo has no automated check (a lint rule such as ruff's `D` rules, or
-  a test that walks the source), suggest adding one so the rule stops depending
-  on the reviewer.
+- **Tooling is a suggestion, never a requirement.** If the repo has no
+  docstring check, you may add one Nit per review naming the tool for its
+  language, below. Say when that tool only covers public names. Never raise it
+  as Should fix or Blocker, and never repeat it per finding.
+
+  | Language | Tool and setting | Private helpers? |
+  | --- | --- | --- |
+  | Python | pylint `missing-function-docstring` and `missing-class-docstring`, with `no-docstring-rgx = ^test_` in place of the `^_` default | Yes |
+  | Python | ruff / pydocstyle `D1xx` | No, public only |
+  | JS / TS | eslint-plugin-jsdoc `jsdoc/require-jsdoc`, with `MethodDefinition`, `ArrowFunctionExpression` and `ClassDeclaration` switched on in `require` | Yes, unless `publicOnly` is set |
+  | Rust | `missing_docs` plus clippy `missing_docs_in_private_items` | Yes |
+  | Java | Checkstyle `MissingJavadocMethod`, scope `private` | Yes |
+  | Go | revive `exported` | No, exported only |
+  | Kotlin | detekt `UndocumentedPublicFunction` | No, public only |
+  | Shell | none standard | No |
 - **Optional for test cases:** a test method or function (`test_*`, or the
   framework's equivalent) may have one but need not; never flag a missing one.
   Everything else in a test file, such as fixtures, fakes and helpers, needs
